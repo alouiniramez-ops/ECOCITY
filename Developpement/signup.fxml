@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<HBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.ecofoodfrontend.NavigationController"
+      prefWidth="1100"
+      prefHeight="740"
+      spacing="20"
+      nodeOrientation="LEFT_TO_RIGHT"
+      stylesheets="@style.css"
+      styleClass="page">
+
+    <!-- PARTIE GAUCHE : FORMULAIRE -->
+
+    <ScrollPane fitToWidth="true"
+                prefWidth="540"
+                hbarPolicy="NEVER"
+                HBox.hgrow="ALWAYS"
+                styleClass="signup-scroll">
+
+        <content>
+
+            <VBox spacing="10"
+                  styleClass="signup-panel">
+
+                <Label text="REJOIGNEZ ECOFOOD"
+                       styleClass="eyebrow"/>
+
+                <Label text="Créer un compte"
+                       styleClass="title"/>
+
+                <Label text="Tous les champs applicables sont obligatoires."
+                       wrapText="true"
+                       styleClass="muted"/>
+
+                <Separator/>
+
+                <Label text="Informations personnelles"
+                       styleClass="section-title"/>
+
+                <!-- Nom et prenom -->
+
+                <HBox spacing="12">
+
+                    <VBox spacing="6"
+                          HBox.hgrow="ALWAYS">
+
+                        <Label text="Nom *"
+                               styleClass="field-label"/>
+
+                        <TextField fx:id="nomField"
+                                   promptText="Votre nom"/>
+
+                    </VBox>
+
+                    <VBox spacing="6"
+                          HBox.hgrow="ALWAYS">
+
+                        <Label text="Prénom *"
+                               styleClass="field-label"/>
+
+                        <TextField fx:id="prenomField"
+                                   promptText="Votre prénom"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <!-- Email -->
+
+                <Label text="Adresse e-mail *"
+                       styleClass="field-label"/>
+
+                <TextField fx:id="emailField"
+                           promptText="exemple@email.com"/>
+
+                <!-- Mot de passe -->
+
+                <Label text="Mot de passe *"
+                       styleClass="field-label"/>
+
+                <PasswordField fx:id="passwordField"
+                               promptText="Minimum 4 caractères"/>
+
+                <Label text="Au moins 4 caractères."
+                       styleClass="muted"/>
+
+                <!-- Confirmation -->
+
+                <Label text="Confirmer le mot de passe *"
+                       styleClass="field-label"/>
+
+                <PasswordField fx:id="confirmationField"
+                               promptText="Retapez votre mot de passe"/>
+
+                <Separator/>
+
+                <!-- Type de compte -->
+
+                <Label text="Type de compte *"
+                       styleClass="section-title"/>
+
+                <ComboBox fx:id="roleCombo"
+                          promptText="Choisir votre profil"
+                          maxWidth="Infinity">
+
+                    <items>
+
+                        <FXCollections fx:factory="observableArrayList">
+
+                            <String fx:value="Client"/>
+                            <String fx:value="Association"/>
+                            <String fx:value="Commerçant"/>
+                            <String fx:value="Grande surface"/>
+
+                        </FXCollections>
+
+                    </items>
+
+                </ComboBox>
+
+                <Separator/>
+
+                <!-- Informations professionnelles -->
+
+                <Label text="Informations professionnelles"
+                       styleClass="section-title"/>
+
+                <Label text="À compléter pour les comptes professionnels."
+                       styleClass="muted"
+                       wrapText="true"/>
+
+                <VBox fx:id="professionnelBox"
+                      spacing="10">
+
+                    <Label text="Nom de l'établissement *"
+                           styleClass="field-label"/>
+
+                    <TextField fx:id="etablissementField"
+                               promptText="Nom de votre établissement"/>
+
+                    <!-- Type de commerce -->
+
+                    <VBox fx:id="commerceBox"
+                          spacing="6">
+
+                        <Label text="Type de commerce *"
+                               styleClass="field-label"/>
+
+                        <Label text="Pour les commerçants uniquement."
+                               styleClass="muted"/>
+
+                        <ComboBox fx:id="commerceCombo"
+                                  promptText="Choisir votre activité"
+                                  maxWidth="Infinity">
+
+                            <items>
+
+                                <FXCollections fx:factory="observableArrayList">
+
+                                    <String fx:value="Boulangerie"/>
+                                    <String fx:value="Pâtisserie"/>
+                                    <String fx:value="Restaurant"/>
+                                    <String fx:value="Épicerie"/>
+                                    <String fx:value="Fruits et légumes"/>
+                                    <String fx:value="Autre"/>
+
+                                </FXCollections>
+
+                            </items>
+
+                        </ComboBox>
+
+                    </VBox>
+
+                    <!-- Adresse -->
+
+                    <Label text="Adresse *"
+                           styleClass="field-label"/>
+
+                    <TextField fx:id="adresseField"
+                               promptText="Adresse de l'établissement"/>
+
+                    <!-- Telephone -->
+
+                    <Label text="Numéro de téléphone *"
+                           styleClass="field-label"/>
+
+                    <TextField fx:id="telephoneField"
+                               promptText="8 chiffres"/>
+
+                </VBox>
+
+                <Region prefHeight="8"/>
+
+                <!-- Conditions -->
+
+                <CheckBox text="J'accepte les conditions d'utilisation."
+                          styleClass="terms-checkbox"
+                          wrapText="true"/>
+
+                <!-- Bouton inscription -->
+
+                <Button text="Créer mon compte"
+                        maxWidth="Infinity"
+                        styleClass="primary-button"/>
+
+                <!-- Navigation vers Sign In -->
+
+                <HBox alignment="CENTER"
+                      spacing="5">
+
+                    <Label text="Déjà inscrit ?"
+                           styleClass="muted"/>
+
+                    <Hyperlink text="Se connecter"
+                               onAction="#ouvrirConnexion"/>
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+    </ScrollPane>
+
+    <!-- PARTIE DROITE : LOGO ET PHOTO -->
+
+    <VBox styleClass="brand-panel"
+          alignment="CENTER"
+          spacing="20"
+          prefWidth="490"
+          HBox.hgrow="ALWAYS">
+
+        <ImageView fitWidth="260"
+                   fitHeight="140"
+                   preserveRatio="true"
+                   smooth="true">
+
+            <image>
+                <Image url="@images/logo.png"/>
+            </image>
+
+        </ImageView>
+
+        <ImageView fitWidth="440"
+                   fitHeight="280"
+                   preserveRatio="true"
+                   smooth="true">
+
+            <image>
+                <Image url="@images/food.jpg"/>
+            </image>
+
+        </ImageView>
+
+        <Label text="Mieux manger.&#10;Moins gaspiller."
+               styleClass="brand-title"
+               wrapText="true"
+               textAlignment="CENTER"/>
+
+        <Label text="Une alimentation accessible à tous."
+               styleClass="brand-description"
+               wrapText="true"
+               textAlignment="CENTER"/>
+
+        <!-- Objectifs -->
+
+        <VBox spacing="10"
+              alignment="CENTER">
+
+            <Label text="Réduire le gaspillage alimentaire"
+                   styleClass="objective"/>
+
+            <Label text="Économiser au quotidien"
+                   styleClass="objective"/>
+
+            <Label text="Lutter contre la faim"
+                   styleClass="objective"/>
+
+        </VBox>
+
+        <Label text="© 2026 EcoFood — Chaque aliment compte."
+               styleClass="footer"
+               wrapText="true"/>
+
+    </VBox>
+
+</HBox>

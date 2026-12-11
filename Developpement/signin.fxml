@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.ecofoodfrontend.NavigationController"
+      nodeOrientation="LEFT_TO_RIGHT"
+      prefWidth="1100"
+      prefHeight="740"
+      spacing="18"
+      alignment="CENTER"
+      stylesheets="@style.css"
+      styleClass="page">
+
+    <HBox spacing="20"
+          VBox.vgrow="ALWAYS"
+          alignment="CENTER">
+
+        <!-- PARTIE GAUCHE : LOGO ET PHOTO -->
+
+        <VBox styleClass="brand-panel"
+              spacing="18"
+              alignment="CENTER"
+              prefWidth="490"
+              HBox.hgrow="ALWAYS">
+
+            <ImageView fitWidth="240"
+                       fitHeight="130"
+                       preserveRatio="true"
+                       smooth="true">
+
+                <image>
+                    <Image url="@images/logo.png"/>
+                </image>
+
+            </ImageView>
+
+            <ImageView fitWidth="540"
+                       fitHeight="280"
+                       preserveRatio="true"
+                       smooth="true">
+
+                <image>
+                    <Image url="@images/food.jpg"/>
+                </image>
+
+            </ImageView>
+
+            <Label text="Mieux manger.&#10;Moins gaspiller."
+                   styleClass="brand-title"
+                   wrapText="true"
+                   textAlignment="CENTER"/>
+
+            <Label text="Une alimentation accessible à tous."
+                   styleClass="brand-description"
+                   wrapText="true"
+                   textAlignment="CENTER"/>
+
+        </VBox>
+
+        <!-- PARTIE DROITE : FORMULAIRE -->
+
+        <VBox styleClass="login-panel"
+              spacing="12"
+              alignment="CENTER_LEFT"
+              prefWidth="490"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="ESPACE MEMBRE"
+                   styleClass="eyebrow"/>
+
+            <Label text="Bon retour !"
+                   styleClass="title"/>
+
+            <Label text="Connectez-vous pour consommer autrement."
+                   styleClass="muted"
+                   wrapText="true"/>
+
+            <Region prefHeight="8"/>
+
+            <!-- Email -->
+
+            <Label text="Adresse e-mail"
+                   styleClass="field-label"/>
+
+            <HBox styleClass="input-wrap"
+                  alignment="CENTER_LEFT"
+                  spacing="12">
+
+                <SVGPath styleClass="glyph"
+                         content="M2 4 H22 V20 H2 Z
+                                  M2 4 L12 13 L22 4"/>
+
+                <TextField fx:id="emailField"
+                           promptText="Votre adresse e-mail"
+                           HBox.hgrow="ALWAYS"/>
+
+            </HBox>
+
+            <!-- Mot de passe -->
+
+            <Label text="Mot de passe"
+                   styleClass="field-label"/>
+
+            <HBox styleClass="input-wrap"
+                  alignment="CENTER_LEFT"
+                  spacing="12">
+
+                <SVGPath styleClass="glyph"
+                         content="M5 10 H19 V22 H5 Z
+                                  M8 10 V6 A4 4 0 0 1
+                                  16 6 V10"/>
+
+                <PasswordField fx:id="passwordField"
+                               promptText="Votre mot de passe"
+                               HBox.hgrow="ALWAYS"/>
+
+            </HBox>
+
+            <!-- Bouton de connexion -->
+
+            <Button text="Se connecter"
+                    maxWidth="Infinity"
+                    styleClass="primary-button"/>
+
+            <!-- Navigation vers Sign Up -->
+
+            <HBox alignment="CENTER"
+                  spacing="5">
+
+                <Label text="Pas encore de compte ?"
+                       styleClass="muted"/>
+
+                <Hyperlink text="Créer un compte"
+                           onAction="#ouvrirInscription"/>
+
+            </HBox>
+
+        </VBox>
+
+    </HBox>
+
+    <!-- COMPTES DE DEMONSTRATION -->
+
+    <VBox spacing="10"
+          styleClass="demo-panel">
+
+        <Label text="Comptes de démonstration"
+               styleClass="demo-title"/>
+
+        <Label text="Choisissez un profil • Mot de passe : 1234"
+               styleClass="muted"/>
+
+        <FlowPane hgap="10"
+                  vgap="10"
+                  alignment="CENTER">
+
+            <!-- Client -->
+
+            <Button text="Client"
+                    userData="client@ecofood.tn"
+                    styleClass="demo-button"
+                    contentDisplay="TOP"
+                    prefWidth="132">
+
+                <graphic>
+                    <SVGPath styleClass="glyph"
+                             content="M12 12 A4 4 0 1 0 12 4
+                                      A4 4 0 1 0 12 12
+                                      M4 22 V19 Q4 14 12 14
+                                      Q20 14 20 19 V22"/>
+                </graphic>
+
+            </Button>
+
+            <!-- Association -->
+
+            <Button text="Association"
+                    userData="asso@ecofood.tn"
+                    styleClass="demo-button"
+                    contentDisplay="TOP"
+                    prefWidth="132">
+
+                <graphic>
+                    <SVGPath styleClass="glyph"
+                             content="M12 21 L3 12 Q0 7 5 4
+                                      Q9 2 12 7 Q15 2 19 4
+                                      Q24 7 21 12 Z"/>
+                </graphic>
+
+            </Button>
+
+            <!-- Boulangerie -->
+
+            <Button text="Boulangerie"
+                    userData="boulangerie@ecofood.tn"
+                    styleClass="demo-button"
+                    contentDisplay="TOP"
+                    prefWidth="132">
+
+                <graphic>
+                    <SVGPath styleClass="glyph"
+                             content="M12 23 V2
+                                      M12 8 Q3 8 4 2
+                                      Q12 2 12 8
+                                      M12 14 Q21 14 20 8
+                                      Q12 8 12 14
+                                      M12 20 Q3 20 4 14
+                                      Q12 14 12 20"/>
+                </graphic>
+
+            </Button>
+
+            <!-- Patisserie -->
+
+            <Button text="Pâtisserie"
+                    userData="patisserie@ecofood.tn"
+                    styleClass="demo-button"
+                    contentDisplay="TOP"
+                    prefWidth="132">
+
+                <graphic>
+                    <SVGPath styleClass="glyph"
+                             content="M3 12 H21 V22 H3 Z
+                                      M12 12 V5
+                                      M10 3 Q12 0 14 3
+                                      M3 16 Q6 20 9 16
+                                      Q12 20 15 16
+                                      Q18 20 21 16"/>
+                </graphic>
+
+            </Button>
+
+            <!-- Restaurant -->
+
+            <Button text="Restaurant"
+                    userData="resto@ecofood.tn"
+                    styleClass="demo-button"
+                    contentDisplay="TOP"
+                    prefWidth="132">
+
+                <graphic>
+                    <SVGPath styleClass="glyph"
+                             content="M4 2 V10 Q4 14 8 14 V22
+                                      M8 2 V14
+                                      M12 2 V10 Q12 14 8 14
+                                      M20 2 Q15 5 15 13
+                                      H20 V22 Z"/>
+                </graphic>
+
+            </Button>
+
+            <!-- Grande surface -->
+
+            <Button text="Grande surface"
+                    userData="gs@ecofood.tn"
+                    styleClass="demo-button"
+                    contentDisplay="TOP"
+                    prefWidth="132">
+
+                <graphic>
+                    <SVGPath styleClass="glyph"
+                             content="M1 2 H4 L7 16 H20
+                                      L23 6 H5
+                                      M9 21 A1 1 0 1 0 11 21
+                                      A1 1 0 1 0 9 21
+                                      M17 21 A1 1 0 1 0 19 21
+                                      A1 1 0 1 0 17 21"/>
+                </graphic>
+
+            </Button>
+
+            <!-- Administrateur -->
+
+            <Button text="Administrateur"
+                    userData="admin@ecofood.tn"
+                    styleClass="demo-button"
+                    contentDisplay="TOP"
+                    prefWidth="132">
+
+                <graphic>
+                    <SVGPath styleClass="glyph"
+                             content="M12 2 L21 6 V13
+                                      Q21 18 12 23
+                                      Q3 18 3 13 V6 Z
+                                      M7 12 L11 16 L17 9"/>
+                </graphic>
+
+            </Button>
+
+        </FlowPane>
+
+    </VBox>
+
+    <Label text="© 2026 EcoFood — Chaque aliment compte."
+           styleClass="footer"/>
+
+</VBox>
