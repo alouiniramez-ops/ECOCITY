@@ -32,6 +32,12 @@ public abstract class CommercantReservable extends Commercant {
         reservationsRecues.add(r);
     }
 
+    public void ajouterReservation(Reservation r) { ajouterReservationRecue(r); }
+
+    public void retirerReservation(Reservation r) {
+        reservationsRecues.remove(r);
+    }
+
     public ArrayList<Reservation> getReservationsRecues() {
         return new ArrayList<Reservation>(reservationsRecues);
     }

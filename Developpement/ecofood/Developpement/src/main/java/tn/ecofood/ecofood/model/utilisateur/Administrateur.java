@@ -10,6 +10,10 @@ public class Administrateur extends Utilisateur {
         super(email, motDePasse, null, null);
     }
 
+    public Administrateur(String email, String motDePasse, String telephone) {
+        super(email, motDePasse, telephone, null);
+    }
+
     @Override
     public RoleUtilisateur getRole() {
         return RoleUtilisateur.ADMINISTRATEUR;

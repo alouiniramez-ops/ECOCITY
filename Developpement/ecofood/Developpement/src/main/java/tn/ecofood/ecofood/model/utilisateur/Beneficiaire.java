@@ -30,6 +30,10 @@ public abstract class Beneficiaire extends Utilisateur {
         reservations.add(r);
     }
 
+    public void retirerReservation(Reservation r) {
+        reservations.remove(r);
+    }
+
     public ArrayList<Reservation> getReservations() {
         return new ArrayList<Reservation>(reservations);
     }
