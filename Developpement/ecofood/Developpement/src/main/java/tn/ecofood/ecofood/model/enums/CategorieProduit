@@ -1,3 +1,4 @@
+package tn.ecofood.ecofood.model.enums;
 /** Catégorie d'un ProduitAlimentaire. */
 public enum CategorieProduit {
     PAIN,
