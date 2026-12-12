@@ -29,6 +29,11 @@ public final class Session {
         return utilisateur;
     }
 
+    /** Raccourci utilisé par les écrans. */
+    public static Utilisateur get() {
+        return utilisateur;
+    }
+
     /** RG01 : exige un utilisateur connecté, actif, ayant l'un des rôles donnés. */
     public static Utilisateur exiger(RoleUtilisateur... rolesAutorises) throws AccesRefuseException {
         if (utilisateur == null || !utilisateur.estActif()) {
