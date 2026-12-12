@@ -190,7 +190,7 @@ public class TestModele {
 
         // ------------------------------------------------------------
         System.out.println("== Publication par le commerçant (RG03, RG10, RG11)");
-        Administrateur admin = new Administrateur("admin@mail.tn", "admin");
+        Administrateur admin = new Administrateur("admin@mail.tn", "admin", "70000000");
         try {
             boulangerie.publier(don);
             verifier("commerçant non validé ne peut pas publier", false);
