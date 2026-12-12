@@ -1,5 +1,4 @@
-package Enums;
-
+package tn.ecofood.ecofood.model.enums;
 public enum PublicCible {
 	CLIENT, 
 	ASSOCIATION,
