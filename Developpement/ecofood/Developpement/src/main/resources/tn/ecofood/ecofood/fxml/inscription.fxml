@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<HBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.ecofood.ecofood.ui.InscriptionEcran"
+      styleClass="auth-page" alignment="CENTER" spacing="20" prefWidth="1100" prefHeight="740">
+    <VBox styleClass="login-panel" spacing="8" prefWidth="510" HBox.hgrow="ALWAYS">
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="signup-scroll" hbarPolicy="NEVER">
+            <VBox spacing="9" styleClass="signup-form">
+            <Label text="ESPACE MEMBRE" styleClass="eyebrow"/>
+            <Label text="Créer un compte" styleClass="title"/>
+            <Label text="Rejoignez EcoFood et consommez autrement." styleClass="muted" wrapText="true"/>
+            <Label text="Je suis :" styleClass="field-label"/>
+            <ComboBox fx:id="profilCombo" maxWidth="Infinity"/>
+
+            <Label text="Informations de connexion" styleClass="field-label"/>
+            <TextField fx:id="emailField" promptText="Adresse email"/>
+            <PasswordField fx:id="mdpField" promptText="Mot de passe (4 caractères minimum)"/>
+            <TextField fx:id="telephoneField" promptText="Téléphone"/>
+
+            <Label text="Adresse" styleClass="field-label"/>
+            <HBox spacing="8">
+                <TextField fx:id="gouvernoratField" promptText="Gouvernorat" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="villeField" promptText="Ville" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <TextField fx:id="zoneField" promptText="Zone / quartier"/>
+            <TextField fx:id="adresseField" promptText="Adresse (rue, numéro)"/>
+
+            <VBox fx:id="clientBox" spacing="8">
+                <Label text="Client" styleClass="field-label"/>
+                <TextField fx:id="nomField" promptText="Nom"/>
+                <TextField fx:id="prenomField" promptText="Prénom"/>
+            </VBox>
+            <VBox fx:id="assoBox" spacing="8">
+                <Label text="Association" styleClass="field-label"/>
+                <TextField fx:id="nomAssoField" promptText="Nom de l'association"/>
+                <TextField fx:id="identifiantField" promptText="Identifiant associatif"/>
+                <TextField fx:id="responsableField" promptText="Nom du responsable"/>
+            </VBox>
+            <VBox fx:id="commercantBox" spacing="8">
+                <Label text="Commerce" styleClass="field-label"/>
+                <ComboBox fx:id="typeEtabCombo" maxWidth="Infinity"/>
+                <TextField fx:id="nomEtabField" promptText="Nom de l'établissement"/>
+            </VBox>
+
+            <Label fx:id="erreurLabel" styleClass="erreur" wrapText="true"/>
+            <Button text="Créer mon compte" maxWidth="Infinity" styleClass="primary-button" onAction="#creerCompte"/>
+            <Hyperlink text="← Retour à la connexion" onAction="#retour"/>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+    <VBox styleClass="brand-panel" spacing="13" alignment="CENTER_LEFT" prefWidth="490" HBox.hgrow="ALWAYS">
+        <ImageView fitWidth="200" fitHeight="100" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/logo.png"/></image>
+        </ImageView>
+        <ImageView fitWidth="410" fitHeight="220" preserveRatio="true" smooth="true">
+            <image><Image url="@../images/food.jpg"/></image>
+        </ImageView>
+        <Label text="Mieux manger.&#10;Moins gaspiller." styleClass="brand-title" wrapText="true"/>
+        <Label text="Une alimentation accessible à tous." styleClass="brand-description" wrapText="true"/>
+    </VBox>
+</HBox>
