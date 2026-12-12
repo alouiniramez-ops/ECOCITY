@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tn.ecofood.ecofood.ui.MesReservationsEcran" styleClass="page">
+    <top>
+        <HBox styleClass="entete" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label text="EcoFood" styleClass="titre-entete"/>
+            <Label text="· Mes réservations" styleClass="sous-titre-entete"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Catalogue" onAction="#retourCatalogue" styleClass="bouton-entete"/>
+            <Label fx:id="utilisateurLabel" styleClass="texte-entete"/>
+            <Button text="Déconnexion" onAction="#deconnecter" styleClass="bouton-entete"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="15" right="10" bottom="15" left="20"/></padding>
+            <TableView fx:id="reservationsTable" VBox.vgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <placeholder><Label text="Aucune réservation pour le moment."/></placeholder>
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date"/>
+                    <TableColumn fx:id="colCommerce" text="Commerce"/>
+                    <TableColumn fx:id="colStatut" text="Statut"/>
+                    <TableColumn fx:id="colTotal" text="Total"/>
+                    <TableColumn fx:id="colEconomie" text="Économie"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Annuler la réservation" onAction="#annuler" styleClass="bouton-secondaire"/>
+                <Button text="Actualiser" onAction="#actualiser" styleClass="bouton-secondaire"/>
+                <Label fx:id="messageLabel" styleClass="succes" wrapText="true"/>
+            </HBox>
+        </VBox>
+    </center>
+    <right>
+        <VBox spacing="8" prefWidth="340" styleClass="carte">
+            <BorderPane.margin><Insets top="15" right="20" bottom="15" left="10"/></BorderPane.margin>
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <Label text="Détail de la réservation" styleClass="label-section"/>
+            <ListView fx:id="lignesList" prefHeight="160"/>
+            <Label text="Notifications" styleClass="label-section"/>
+            <ListView fx:id="notificationsList" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </right>
+</BorderPane>
