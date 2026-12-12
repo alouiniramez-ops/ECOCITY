@@ -1,6 +1,6 @@
 package tn.ecofood.ecofood.service;
 
-import Enums.RoleUtilisateur;
+import tn.ecofood.ecofood.model.enums.RoleUtilisateur;
 import tn.ecofood.ecofood.exception.AccesRefuseException;
 import tn.ecofood.ecofood.model.utilisateur.Utilisateur;
 

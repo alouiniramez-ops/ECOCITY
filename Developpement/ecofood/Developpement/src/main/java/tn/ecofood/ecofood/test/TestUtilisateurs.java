@@ -5,15 +5,15 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
-import Enums.CategorieProduit;
-import Enums.PublicCible;
-import Enums.RoleUtilisateur;
-import Enums.StatutCompte;
-import Enums.TypeEtablissement;
-import Offres.OffreAlimentation;
-import Offres.OffreDon;
-import Offres.ProduitsAlimentaires;
-import Offres.PromotionGrandeSurface;
+import tn.ecofood.ecofood.model.enums.CategorieProduit;
+import tn.ecofood.ecofood.model.enums.PublicCible;
+import tn.ecofood.ecofood.model.enums.RoleUtilisateur;
+import tn.ecofood.ecofood.model.enums.StatutCompte;
+import tn.ecofood.ecofood.model.enums.TypeEtablissement;
+import tn.ecofood.ecofood.model.offre.OffreAlimentaire;
+import tn.ecofood.ecofood.model.offre.OffreDon;
+import tn.ecofood.ecofood.model.offre.ProduitAlimentaire;
+import tn.ecofood.ecofood.model.offre.PromotionGrandeSurface;
 import tn.ecofood.ecofood.exception.*;
 import tn.ecofood.ecofood.model.utilisateur.*;
 import tn.ecofood.ecofood.service.AuthService;
@@ -87,7 +87,7 @@ public class TestUtilisateurs {
         catch (IllegalArgumentException e) { verifier("commerçant sans localisation refusé", true); }
 
         System.out.println("== Publication d'offres (D06, RG03, RG10, RG11)");
-        ProduitsAlimentaires pain = new ProduitsAlimentaires("Pain", CategorieProduit.PAIN, new BigDecimal("0.4"));
+        ProduitAlimentaire pain = new ProduitAlimentaire("Pain", CategorieProduit.PAIN, new BigDecimal("0.4"));
         LocalDateTime debut = LocalDateTime.now().plusHours(1);
         OffreDon don = new OffreDon("Pain du jour", "Invendus", pain, resto, new BigDecimal("2.000"), 5,
                 debut, debut.plusHours(2), PublicCible.ASSOCIATION);
@@ -113,11 +113,11 @@ public class TestUtilisateurs {
         catch (CompteNonAutoriseException e) { verifier("compte suspendu ne publie pas", true); }
         admin.reactiver(resto);
         resto.retirerOffre(don);
-        verifier("offre retirée (RETIREE)", don.getStatut() == Enums.StatutOffre.RETIREE);
+        verifier("offre retirée (RETIREE)", don.getStatut() == tn.ecofood.ecofood.model.enums.StatutOffre.RETIREE);
         admin.retirerAutorisation(resto);
         verifier("autorisation retirée", !resto.isAutorise());
         admin.modererOffre(promo);
-        verifier("modération : offre retirée", promo.getStatut() == Enums.StatutOffre.RETIREE);
+        verifier("modération : offre retirée", promo.getStatut() == tn.ecofood.ecofood.model.enums.StatutOffre.RETIREE);
 
         System.out.println("== Bénéficiaires (RG04)");
         OffreDon donAsso = new OffreDon("Plats", "Dons", pain, resto, new BigDecimal("5.000"), 3,

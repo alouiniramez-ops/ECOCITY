@@ -2,7 +2,7 @@ package tn.ecofood.ecofood.model.utilisateur;
 
 import java.time.LocalTime;
 
-import Enums.TypeEtablissement;
+import tn.ecofood.ecofood.model.enums.TypeEtablissement;
 
 public class Patisserie extends CommercantReservable {
 

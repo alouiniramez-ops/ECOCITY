@@ -1,7 +1,7 @@
 package tn.ecofood.ecofood.model.utilisateur;
 
-import Enums.RoleUtilisateur;
-import Offres.OffreAlimentation;
+import tn.ecofood.ecofood.model.enums.RoleUtilisateur;
+import tn.ecofood.ecofood.model.offre.OffreAlimentaire;
 
 /** Association caritative : peut réserver les offres destinées aux associations (dons compris). */
 public class AssociationCaritative extends Beneficiaire {
@@ -24,7 +24,7 @@ public class AssociationCaritative extends Beneficiaire {
     }
 
     @Override
-    public boolean peutRecevoir(OffreAlimentation offre) {
+    public boolean peutRecevoir(OffreAlimentaire offre) {
         return offre != null && offre.getPublicCible().accepte(getRole());
     }
 

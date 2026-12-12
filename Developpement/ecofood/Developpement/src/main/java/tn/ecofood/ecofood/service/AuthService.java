@@ -4,8 +4,8 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import Enums.StatutCompte;
-import Enums.TypeEtablissement;
+import tn.ecofood.ecofood.model.enums.StatutCompte;
+import tn.ecofood.ecofood.model.enums.TypeEtablissement;
 import tn.ecofood.ecofood.exception.AccesRefuseException;
 import tn.ecofood.ecofood.exception.CompteNonAutoriseException;
 import tn.ecofood.ecofood.exception.ValidationException;

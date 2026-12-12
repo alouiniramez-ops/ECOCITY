@@ -3,9 +3,9 @@ package tn.ecofood.ecofood.model.utilisateur;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
-import Enums.RoleUtilisateur;
-import Enums.TypeEtablissement;
-import Offres.OffreAlimentation;
+import tn.ecofood.ecofood.model.enums.RoleUtilisateur;
+import tn.ecofood.ecofood.model.enums.TypeEtablissement;
+import tn.ecofood.ecofood.model.offre.OffreAlimentaire;
 import tn.ecofood.ecofood.exception.AccesRefuseException;
 import tn.ecofood.ecofood.exception.CompteNonAutoriseException;
 import tn.ecofood.ecofood.exception.TypeOffreIncompatibleException;
@@ -20,7 +20,7 @@ public abstract class Commercant extends Utilisateur {
     private LocalTime heureOuverture;
     private LocalTime heureFermeture;
     private boolean autorise;
-    private final ArrayList<OffreAlimentation> offres = new ArrayList<OffreAlimentation>();
+    private final ArrayList<OffreAlimentaire> offres = new ArrayList<OffreAlimentaire>();
 
     protected Commercant(String email, String motDePasse, String telephone, Localisation localisation,
                          String nomEtablissement, LocalTime heureOuverture, LocalTime heureFermeture) {
@@ -41,12 +41,12 @@ public abstract class Commercant extends Utilisateur {
     }
 
     /** RG03 / RG10 / RG11 : ce commerçant peut-il publier ce type d'offre ? */
-    public abstract boolean peutPublier(OffreAlimentation offre);
+    public abstract boolean peutPublier(OffreAlimentaire offre);
 
     public abstract TypeEtablissement getTypeEtablissement();
 
     /** F10 : publie une offre après avoir contrôlé le compte, le propriétaire et le type. */
-    public void publier(OffreAlimentation offre)
+    public void publier(OffreAlimentaire offre)
             throws CompteNonAutoriseException, AccesRefuseException, TypeOffreIncompatibleException {
         if (offre == null) {
             throw new IllegalArgumentException("Offre nulle");
@@ -70,7 +70,7 @@ public abstract class Commercant extends Utilisateur {
     }
 
     /** F10 : retire une de ses offres (RG23). */
-    public void retirerOffre(OffreAlimentation offre) throws AccesRefuseException {
+    public void retirerOffre(OffreAlimentaire offre) throws AccesRefuseException {
         if (offre == null || offre.getCommercant() != this) {
             throw new AccesRefuseException("Vous ne pouvez retirer que vos propres offres");
         }
@@ -105,8 +105,8 @@ public abstract class Commercant extends Utilisateur {
 
     public boolean isAutorise() { return autorise; }
 
-    public ArrayList<OffreAlimentation> getOffres() {
-        return new ArrayList<OffreAlimentation>(offres);
+    public ArrayList<OffreAlimentaire> getOffres() {
+        return new ArrayList<OffreAlimentaire>(offres);
     }
 
     public void setNomEtablissement(String n) {

@@ -2,7 +2,7 @@ package tn.ecofood.ecofood.model.utilisateur;
 
 import java.util.ArrayList;
 
-import Offres.OffreAlimentation;
+import tn.ecofood.ecofood.model.offre.OffreAlimentaire;
 import tn.ecofood.ecofood.model.reservation.Panier;
 import tn.ecofood.ecofood.model.reservation.Reservation;
 
@@ -17,7 +17,7 @@ public abstract class Beneficiaire extends Utilisateur {
     }
 
     /** Polymorphisme : ce bénéficiaire fait-il partie du public cible de l'offre ? (RG04) */
-    public abstract boolean peutRecevoir(OffreAlimentation offre);
+    public abstract boolean peutRecevoir(OffreAlimentaire offre);
 
     public Panier getPanier() {
         return panier;

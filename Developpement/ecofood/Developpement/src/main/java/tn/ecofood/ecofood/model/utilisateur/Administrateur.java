@@ -1,7 +1,7 @@
 package tn.ecofood.ecofood.model.utilisateur;
 
-import Enums.RoleUtilisateur;
-import Offres.OffreAlimentation;
+import tn.ecofood.ecofood.model.enums.RoleUtilisateur;
+import tn.ecofood.ecofood.model.offre.OffreAlimentaire;
 
 /** Valide les commerçants (F14), suspend ou réactive les comptes, modère les offres (F15). */
 public class Administrateur extends Utilisateur {
@@ -40,7 +40,7 @@ public class Administrateur extends Utilisateur {
     }
 
     /** RG23 : une offre retirée par modération disparaît du catalogue. */
-    public void modererOffre(OffreAlimentation offre) {
+    public void modererOffre(OffreAlimentaire offre) {
         exiger(offre, "offre").retirer();
     }
 

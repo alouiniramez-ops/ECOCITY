@@ -2,7 +2,7 @@ package tn.ecofood.ecofood.model.utilisateur;
 
 import java.time.LocalTime;
 
-import Enums.TypeEtablissement;
+import tn.ecofood.ecofood.model.enums.TypeEtablissement;
 
 /** Niveau 4 : Utilisateur -> Commercant -> CommercantReservable -> Restaurant. */
 public class Restaurant extends CommercantReservable {

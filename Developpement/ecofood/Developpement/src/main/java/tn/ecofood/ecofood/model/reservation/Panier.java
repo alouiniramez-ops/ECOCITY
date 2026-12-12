@@ -1,6 +1,6 @@
 package tn.ecofood.ecofood.model.reservation;
 
-import Offres.OffreReservable;
+import tn.ecofood.ecofood.model.offre.OffreReservable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;

@@ -4,8 +4,8 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
-import Enums.RoleUtilisateur;
-import Enums.StatutCompte;
+import tn.ecofood.ecofood.model.enums.RoleUtilisateur;
+import tn.ecofood.ecofood.model.enums.StatutCompte;
 import tn.ecofood.ecofood.util.PasswordUtil;
 
 /**

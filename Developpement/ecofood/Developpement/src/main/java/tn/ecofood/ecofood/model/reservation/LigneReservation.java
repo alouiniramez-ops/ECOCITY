@@ -2,7 +2,7 @@ package tn.ecofood.ecofood.model.reservation;
 
 import java.math.BigDecimal;
 
-import Offres.OffreReservable;
+import tn.ecofood.ecofood.model.offre.OffreReservable;
 
 public class LigneReservation {
     private final OffreReservable offre;

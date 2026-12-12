@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import Enums.RoleUtilisateur;
-import Enums.StatutReservation;
+import tn.ecofood.ecofood.model.enums.RoleUtilisateur;
+import tn.ecofood.ecofood.model.enums.StatutReservation;
 import tn.ecofood.ecofood.exception.AnnulationImpossibleException;
 import tn.ecofood.ecofood.exception.TransitionInvalideException;
 import tn.ecofood.ecofood.model.utilisateur.Beneficiaire;

@@ -3,8 +3,8 @@ package tn.ecofood.ecofood.model.utilisateur;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
-import Offres.OffreAlimentation;
-import Offres.OffreReservable;
+import tn.ecofood.ecofood.model.offre.OffreAlimentaire;
+import tn.ecofood.ecofood.model.offre.OffreReservable;
 import tn.ecofood.ecofood.model.reservation.Reservation;
 
 /**
@@ -21,7 +21,7 @@ public abstract class CommercantReservable extends Commercant {
 
     /** RG10 : dons et promotions anti-gaspillage, c'est-à-dire les offres réservables. */
     @Override
-    public boolean peutPublier(OffreAlimentation offre) {
+    public boolean peutPublier(OffreAlimentaire offre) {
         return offre instanceof OffreReservable;
     }
 

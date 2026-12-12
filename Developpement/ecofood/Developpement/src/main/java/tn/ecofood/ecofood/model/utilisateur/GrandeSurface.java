@@ -2,9 +2,9 @@ package tn.ecofood.ecofood.model.utilisateur;
 
 import java.time.LocalTime;
 
-import Enums.TypeEtablissement;
-import Offres.OffreAlimentation;
-import Offres.PromotionGrandeSurface;
+import tn.ecofood.ecofood.model.enums.TypeEtablissement;
+import tn.ecofood.ecofood.model.offre.OffreAlimentaire;
+import tn.ecofood.ecofood.model.offre.PromotionGrandeSurface;
 
 /** Supermarché : publie uniquement des promotions consultables, sans réservation (RG11). */
 public class GrandeSurface extends Commercant {
@@ -15,7 +15,7 @@ public class GrandeSurface extends Commercant {
     }
 
     @Override
-    public boolean peutPublier(OffreAlimentation offre) {
+    public boolean peutPublier(OffreAlimentaire offre) {
         return offre instanceof PromotionGrandeSurface;
     }
 

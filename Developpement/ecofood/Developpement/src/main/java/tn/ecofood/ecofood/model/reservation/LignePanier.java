@@ -1,5 +1,5 @@
 package tn.ecofood.ecofood.model.reservation;
-import Offres.OffreReservable;
+import tn.ecofood.ecofood.model.offre.OffreReservable;
 import java.math.BigDecimal;
 public class LignePanier {
     private final OffreReservable offre;

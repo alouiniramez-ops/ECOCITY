@@ -1,7 +1,7 @@
 package tn.ecofood.ecofood.controleur;
 
 import tn.ecofood.ecofood.exception.ReservationRefuseeException;
-import Offres.OffreReservable;
+import tn.ecofood.ecofood.model.offre.OffreReservable;
 import tn.ecofood.ecofood.model.reservation.Reservation;
 import tn.ecofood.ecofood.model.utilisateur.Beneficiaire;
 import tn.ecofood.ecofood.service.ReservationService;
